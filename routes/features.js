@@ -150,7 +150,7 @@ router.get('/personal_orders', async function(req, res) {
                         'size': `${response.data.result[0].attributes.find(o => o.id === 6771).values[0].value}x${response.data.result[0].attributes.find(o => o.id === 8414).values[0].value}`,
                         'color': response.data.result[0].attributes.find(o => o.id === 10096).values[0].value.toUpperCase(),
                         'cloth': response.data.result[0].attributes.find(o => o.id === 6769).values[0].value.toUpperCase(),
-                        'productType': 'ПРОСТЫНЯ'
+                        'productType': 'ПРОСТЫНЯ НА РЕЗИНКЕ'
                     })
 
                 }
@@ -174,8 +174,6 @@ router.get('/personal_orders', async function(req, res) {
 
             if(response.data.result[0].name.indexOf('Наволочка') >= 0 || response.data.result[0].name.indexOf('наволочка') >= 0 && response.data.result[0].name.indexOf('белье') < 0 && response.data.result[0].name.indexOf('бельё') < 0) {
 
-                if(response.data.result[0].name.indexOf('50х70') >= 0 || response.data.result[0].name.indexOf('40х60') >= 0 || response.data.result[0].name.indexOf('50 х 70') >= 0 || response.data.result[0].name.indexOf('40 х 60') >= 0 ) {
-
                     names.push({
                         'vendor': difference[i].vendor,
                         'name': response.data.result[0].name.replace(/\u00A0/g, ' ') // заменить неразрывные пробелы на обычные
@@ -184,24 +182,8 @@ router.get('/personal_orders', async function(req, res) {
                         'size': response.data.result[0].attributes.find(o => o.id === 6772).values[0].value,
                         'color': response.data.result[0].attributes.find(o => o.id === 10096).values[0].value.toUpperCase(),
                         'cloth': response.data.result[0].attributes.find(o => o.id === 6769).values[0].value.toUpperCase(),
-                        'productType': 'НАВОЛОЧКА ПРЯМОУГОЛЬНАЯ'
+                        'productType': 'НАВОЛОЧКА'
                     })
-
-                } else {
-
-                    names.push({
-                        'vendor': difference[i].vendor,
-                        'name': response.data.result[0].name.replace(/\u00A0/g, ' ') // заменить неразрывные пробелы на обычные
-                                                        .trim()                  // убрать пробелы по краям
-                                                        .replace(/\s+/g, ' '),
-                        'size': response.data.result[0].attributes.find(o => o.id === 6772).values[0].value,
-                        'color': response.data.result[0].attributes.find(o => o.id === 10096).values[0].value.toUpperCase(),
-                        'cloth': response.data.result[0].attributes.find(o => o.id === 6769).values[0].value.toUpperCase(),
-                        'productType': 'НАВОЛОЧКА КВАДРАТНАЯ'
-                    })
-
-                }
-
             }
 
             if(response.data.result[0].name.indexOf('белье') >= 0 || response.data.result[0].name.indexOf('бельё') >= 0) {
@@ -442,11 +424,7 @@ router.get('/personal_orders', async function(req, res) {
             let cellNumber = 5
     
             for(let i = 0; i < array.length; i++) {
-
-                console.log(array[i])
-
-                console.log(names.find(o => o.name === 'Постельное бельё страйп-сатин Евро резинка 160х200х25 - 125 - "Сапфир" 1х1 наволочки 50х70'))
-    
+                    
                 ws.getCell(`B${cellNumber}`).value = 6302
                 names.find(o => o.name === array[i]).productType === 'КОМПЛЕКТ ПОСТЕЛЬНОГО БЕЛЬЯ' ? ws.getCell(`C${cellNumber}`).value = 'Да' : ws.getCell(`C${cellNumber}`).value = 'Нет'
                 ws.getCell(`D${cellNumber}`).value = names.find(o => o.name === array[i]).name
