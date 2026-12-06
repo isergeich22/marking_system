@@ -510,7 +510,7 @@ router.get('/personal_orders', async function(req, res) {
     
     }
 
-    res.json(orderProducts)
+    // res.json(orderProducts)
 
     function createNameList() {
 
@@ -663,18 +663,18 @@ router.get('/personal_orders', async function(req, res) {
 
     if(new_items.length > 0) await createImport(new_items)
 
-    // if(difference.length <= 0) createOrder()
+    if(difference.length <= 0) createOrder()
 
-    // const List = createNameList()
-    // const Quantity = createQuantityList()
-    // console.log(Quantity)
-    // const orders = []
-    // for(let i = 0; i < List.length; i++) {
-    //     for(let j = 0; j < List[i].length; j++) {
-    //         orders.push({ name: List[i][j], quantity: Quantity[i][j], isNew: nat_cat.indexOf(List[i][j]) < 0 })
-    //     }
-    // }
-    // res.render('marks-order', { title: 'Персональный заказ', orders, buttons })
+    const List = createNameList()
+    const Quantity = createQuantityList()
+    console.log(Quantity)
+    const orders = []
+    for(let i = 0; i < List.length; i++) {
+        for(let j = 0; j < List[i].length; j++) {
+            orders.push({ name: List[i][j], quantity: Quantity[i][j], isNew: nat_cat.indexOf(List[i][j]) < 0 })
+        }
+    }
+    res.render('marks-order', { title: 'Персональный заказ', orders, buttons })
 
 })
 
