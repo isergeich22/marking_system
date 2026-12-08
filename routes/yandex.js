@@ -7,6 +7,8 @@ const buttons = require('../config').buttons
 const dbsId = process.env.YANDEX_DBS_ID
 const fbsId = process.env.YANDEX_FBS_ID
 
+const businessId = process.env.YANDEX_API_KEY
+
 router.get('/yandex', async function(req, res){
 
     const nat_cat = []
@@ -50,9 +52,11 @@ router.get('/yandex', async function(req, res){
 
     }
 
-    async function getOrders(clientId) {
+    async function getOrders() {
 
-        let response = await axios.get(`https://api.partner.market.yandex.ru/campaigns/${clientId}/orders?status=PROCESSING&substatus=STARTED&pageSize=50`, {
+        let response = await axios.post(`https://api.partner.market.yandex.ru/v1/businesses/750712/orders`, {
+            'businessId': businessId
+        }, {
             headers: {
                 'Authorization': `Bearer ${process.env.YANDEX_API_KEY}`
             }
@@ -60,44 +64,50 @@ router.get('/yandex', async function(req, res){
 
         let result = response.data
 
-        let currentPage = result.pager.currentPage
+        const orders = result.orders.filter(item => item.programType === "DBS" && item.status === "PROCESSING")
 
-        let _response = await axios.get(`https://api.partner.market.yandex.ru/campaigns/${clientId}/orders?status=PROCESSING&substatus=STARTED&page=2`, {
-            headers: {
-                'Authorization': `Bearer ${process.env.YANDEX_API_KEY}`
-            }
-        })
+        // let currentPage = result.pager.currentPage
 
-        let _result = _response.data
+        // let _response = await axios.get(`https://api.partner.market.yandex.ru/campaigns/${clientId}/orders?status=PROCESSING&substatus=STARTED&page=2`, {
+        //     headers: {
+        //         'Authorization': `Bearer ${process.env.YANDEX_API_KEY}`
+        //     }
+        // })
 
-        _result.orders.forEach(elem => {
+        // let _result = _response.data
 
-            elem.items.forEach(el => {
+        // _result.orders.forEach(elem => {
 
-                if(el.requiredInstanceTypes) {
-                    if(el.requiredInstanceTypes.indexOf('CIS_OPTIONAL') >= 0) {
+        //     elem.items.forEach(el => {
 
-                        if(el.instances === undefined) {
+        //         if(el.requiredInstanceTypes) {
+        //             if(el.requiredInstanceTypes.indexOf('CIS_OPTIONAL') >= 0) {
 
-                            ya_orders.push({
+        //                 if(el.instances === undefined) {
 
-                                'name': el.offerName,
-                                'vendor': el.offerId
+        //                     ya_orders.push({
 
-                            })
+        //                         'name': el.offerName,
+        //                         'vendor': el.offerId
 
-                        }
+        //                     })
 
-                    }
-                }
+        //                 }
 
-            })
+        //             }
+        //         }
 
-        })
+        //     })
 
-        let pageTotal = Math.ceil(result.pager.total / 50)
+        // })
 
-        result.orders.forEach(elem => {
+        // let pageTotal = Math.ceil(result.pager.total / 50)
+
+        // res.json(orders)
+
+        orders.forEach(elem => {
+
+            console.log(elem.programType)
 
             elem.items.forEach(el => {
 
@@ -124,7 +134,7 @@ router.get('/yandex', async function(req, res){
     }
 
     // await getOrders(fbsId)
-    await getOrders(dbsId)
+    await getOrders()
 
     for(let i = 0; i < ya_orders.length; i++) {
 
@@ -528,9 +538,11 @@ router.get('/yandex_marks_order', async function (req, res){
 
     let answer = null
 
-    async function getOrders(clientId) {
+    async function getOrders() {
 
-        let response = await axios.get(`https://api.partner.market.yandex.ru/campaigns/${clientId}/orders?status=PROCESSING&substatus=STARTED&pageSize=50`, {
+        let response = await axios.post(`https://api.partner.market.yandex.ru/v1/businesses/750712/orders`, {
+            'businessId': businessId
+        }, {
             headers: {
                 'Authorization': `Bearer ${process.env.YANDEX_API_KEY}`
             }
@@ -538,21 +550,50 @@ router.get('/yandex_marks_order', async function (req, res){
 
         let result = response.data
 
-        console.log(result)
+        const orders = result.orders.filter(item => item.programType === "DBS" && item.status === "PROCESSING")
 
-        answer = result
+        // let currentPage = result.pager.currentPage
 
-        let currentPage = result.pager.currentPage
+        // let _response = await axios.get(`https://api.partner.market.yandex.ru/campaigns/${clientId}/orders?status=PROCESSING&substatus=STARTED&page=2`, {
+        //     headers: {
+        //         'Authorization': `Bearer ${process.env.YANDEX_API_KEY}`
+        //     }
+        // })
 
-        let _response = await axios.get(`https://api.partner.market.yandex.ru/campaigns/${clientId}/orders?status=PROCESSING&substatus=STARTED&page=2`, {
-            headers: {
-                'Authorization': `Bearer ${process.env.YANDEX_API_KEY}`
-            }
-        })
+        // let _result = _response.data
 
-        let _result = _response.data
+        // _result.orders.forEach(elem => {
 
-        _result.orders.forEach(elem => {
+        //     elem.items.forEach(el => {
+
+        //         if(el.requiredInstanceTypes) {
+        //             if(el.requiredInstanceTypes.indexOf('CIS_OPTIONAL') >= 0) {
+
+        //                 if(el.instances === undefined) {
+
+        //                     ya_orders.push({
+
+        //                         'name': el.offerName,
+        //                         'vendor': el.offerId
+
+        //                     })
+
+        //                 }
+
+        //             }
+        //         }
+
+        //     })
+
+        // })
+
+        // let pageTotal = Math.ceil(result.pager.total / 50)
+
+        // res.json(orders)
+
+        orders.forEach(elem => {
+
+            console.log(elem.programType)
 
             elem.items.forEach(el => {
 
@@ -594,59 +635,7 @@ router.get('/yandex_marks_order', async function (req, res){
                                 }
 
                             }
-                        }
 
-                    }
-                }
-
-            })
-
-        })
-
-        let pageTotal = Math.ceil(result.pager.total / 50)
-
-        result.orders.forEach(elem => {
-
-            elem.items.forEach(el => {
-
-                if(el.requiredInstanceTypes) {
-                    if(el.requiredInstanceTypes.indexOf('CIS_OPTIONAL') >= 0) {
-
-                        if(el.instances === undefined) {
-
-                            if(ya_orders.findIndex(o => o.vendor === el.offerId) >= 0) {
-
-                                ya_orders.find(o => o.vendor === el.offerId).quantity += Number(el.count)
-
-                            }
-
-                            if(ya_orders.findIndex(o => o.vendor === el.offerId) < 0) {
-
-                                if(el.offerName.indexOf('белье') >= 0 || el.offerName.indexOf('бельё') >= 0) {
-
-                                    ya_orders.push({
-
-                                        'name': `КПБ ${el.offerName}`,
-                                        'vendor': el.offerId,
-                                        'quantity': el.count
-
-                                    })
-
-                                }
-
-                                if(el.offerName.indexOf('белье') < 0 && el.offerName.indexOf('бельё') < 0) {
-
-                                    ya_orders.push({
-
-                                        'name': el.offerName,
-                                        'vendor': el.offerId,
-                                        'quantity': el.count
-
-                                    })
-
-                                }
-
-                            }
                         }
 
                     }
@@ -658,7 +647,7 @@ router.get('/yandex_marks_order', async function (req, res){
     }
 
     // await getOrders(fbsId)
-    await getOrders(dbsId)
+    await getOrders()
 
     ya_orders = ya_orders.filter(o => o.name.indexOf('Одеяло') < 0 && o.name.indexOf('Подушка') < 0 && o.name.indexOf('Матрас') < 0 && o.name.indexOf('Ветошь') < 0)
 

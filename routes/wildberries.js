@@ -750,8 +750,8 @@ router.get('/wildberries/set_marks', async function (req, res){
         }, {
             headers: {
                 'Host':'api-seller.ozon.ru',
-                'Client-Id':'144225',
-                'Api-Key':'52bf59da-6c76-4f26-b668-8704dfa71726',
+                'Client-Id':`${process.env.OZON_CLIENT_ID}`,
+                'Api-Key':`${process.env.OZON_API_KEY}`,
                 'Content-Type':'application/json'
             }
         })
