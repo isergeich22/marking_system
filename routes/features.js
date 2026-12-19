@@ -424,6 +424,8 @@ router.get('/personal_orders', async function(req, res) {
             let cellNumber = 5
     
             for(let i = 0; i < array.length; i++) {
+
+                console.log(names.find(o => o.name === array[i]))
                     
                 ws.getCell(`B${cellNumber}`).value = 6302
                 names.find(o => o.name === array[i]).productType === 'КОМПЛЕКТ ПОСТЕЛЬНОГО БЕЛЬЯ' ? ws.getCell(`C${cellNumber}`).value = 'Да' : ws.getCell(`C${cellNumber}`).value = 'Нет'
@@ -440,7 +442,10 @@ router.get('/personal_orders', async function(req, res) {
                 if(names.find(o => o.name === array[i]).cloth === 'ЛЕН' || names.find(o => o.name === array[i]).cloth === 'ЛЁН') ws.getCell(`K${cellNumber}`).value = 'ЛЬНЯНАЯ ТКАНЬ'
                 if(names.find(o => o.name === array[i]).cloth === 'СТРАЙП САТИН') ws.getCell(`K${cellNumber}`).value = 'СТРАЙП-САТИН'
                 if(names.find(o => o.name === array[i]).cloth === 'САТИН ЛЮКС') ws.getCell(`K${cellNumber}`).value = 'САТИН'
-                if(names.find(o => o.name === array[i]).cloth !== 'ЖАТКА' && names.find(o => o.name === array[i]).cloth !== 'КРЕП-ЖАТКА' && names.find(o => o.name === array[i]).cloth !== 'САТИН ЛЮКС' && names.find(o => o.name === array[i]).cloth !== 'СТРАЙП САТИН' && names.find(o => o.name === array[i]).cloth !== 'ВАРЕНЫЙ ХЛОПОК' && names.find(o => o.name === array[i]).cloth !== 'ЛЕН' && names.find(o => o.name === array[i]).cloth !== 'ЛЁН') ws.getCell(`K${cellNumber}`).value = names.find(o => o.name === array[i]).cloth
+                if(names.find(o => o.name === array[i]).cloth !== 'ЖАТКА' && names.find(o => o.name === array[i]).cloth !== 'КРЕП-ЖАТКА' && names.find(o => o.name === array[i]).cloth !== 'САТИН ЛЮКС' && names.find(o => o.name === array[i]).cloth !== 'СТРАЙП САТИН' && names.find(o => o.name === array[i]).cloth !== 'ВАРЕНЫЙ ХЛОПОК' && names.find(o => o.name === array[i]).cloth !== 'ЛЕН' && names.find(o => o.name === array[i]).cloth !== 'ЛЁН' && names.find(o => o.name === array[i]).cloth === 'ТЕНСЕЛЬ') ws.getCell(`K${cellNumber}`).value = 'ТЕНСЕЛ'
+                if(names.find(o => o.name === array[i]).cloth === 'МУСЛИН') ws.getCell(`K${cellNumber}`).value = 'МУСЛИН'
+                if(names.find(o => o.name === array[i]).cloth === 'МИКРОФИБРА') ws.getCell(`K${cellNumber}`).value = 'МИКРОФИБРА'
+                if(names.find(o => o.name === array[i]).cloth === 'ПОЛИСАТИН') ws.getCell(`K${cellNumber}`).value = 'ПОЛИСАТИН'
     
                 if(names.find(o => o.name === array[i]).cloth === 'ПОЛИСАТИН' || names.find(o => o.name === array[i]).cloth.includes('ЖАТКА')) ws.getCell(`L${cellNumber}`).value = '100% Полиэстер'
     
